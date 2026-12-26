@@ -1,10 +1,10 @@
 # Meira Skills
 
-史丽梅（Meira）日常工作里最常用的 8 个 AI Skill：做演示、写需求、改文案、出图文、存资料、理思路。
+史丽梅（Meira）日常工作里最常用的 8 个 AI Skill 和 24 条提示词：做演示、写需求、改文案、出图文、存资料、理思路、转画风。
 
-每个 Skill 是一个文件夹，里面的 `SKILL.md` 写清了它什么时候触发、按什么步骤做、交付前怎么自检。可以直接放进 Claude 的 skills 目录使用，也可以把内容当作提示词交给任何大模型。
+每个 Skill 是一个文件夹，里面的 `SKILL.md` 写清了它什么时候触发、按什么步骤做、交付前怎么自检，结构统一为：输入 → 流程 → 规则 → 自检 → 交付。可以直接放进 Claude 的 skills 目录使用，也可以把内容当作提示词交给任何大模型。
 
-## 目录
+## Skill 目录
 
 | Skill | 用途 | 触发示例 |
 |---|---|---|
@@ -17,15 +17,35 @@
 | [web-clipper](skills/web-clipper/SKILL.md) | 网页正文提取成干净的 Markdown | "把这篇文章存下来" |
 | [brainstorm](skills/brainstorm/SKILL.md) | 一问一答把想法聊清楚，发散后收敛成方案 | "帮我头脑风暴一下" |
 
+## 提示词目录
+
+**文字提示词**（`{{ }}` 里的内容替换成你的信息）
+
+| 提示词 | 用途 |
+|---|---|
+| [Agent 项目记忆与上下文恢复](prompts/text/agent-memory.md) | 装一次就够：换窗口、重开会话或压缩上下文后，Agent 都能从项目状态文档接着干。 |
+| [PRD 评审官](prompts/text/prd-reviewer.md) | 找出会导致返工或上线事故的问题，按严重程度排序。 |
+| [Agent 系统提示词骨架](prompts/text/agent-system-prompt.md) | 身份、目标、工具、流程、边界：一个可靠 Agent 的起点。 |
+| [评测集构建](prompts/text/eval-set-builder.md) | 从真实样本出发，生成分层、可客观判定的离线评测集。 |
+| [用户访谈提纲](prompts/text/user-interview-guide.md) | 只问发生过的事，不问假设；每个问题都对应一个待验证的假设。 |
+| [竞品速读](prompts/text/competitor-brief.md) | 只用给定资料，结构化读懂一个竞品，并落到对我们的启发。 |
+| [会议纪要 → 行动项](prompts/text/meeting-notes-to-actions.md) | 把转写稿变成结论、决策和有人负责的行动项。 |
+
+**风格转换**（上传照片后直接发送；画幅、标题、署名在「可调项」里改）
+
+[浓色马克笔人物画](prompts/style/bold-marker-portrait.md) · [蜡笔手绘儿童插画](prompts/style/crayon-kids.md) · [巨型字体杂志](prompts/style/editorial-type.md) · [日系游戏立绘](prompts/style/game-key-visual.md) · [钢笔速写照片海报](prompts/style/ink-sketch-poster.md) · [日系复古极简手绘](prompts/style/japanese-retro-line.md) · [包豪斯运动制图](prompts/style/kinetic-blueprint.md) · [稚拙彩铅头像插画](prompts/style/naive-crayon-avatar.md) · [稚拙几何手绘](prompts/style/naive-geometric.md) · [摄影 × 稚趣插画](prompts/style/photo-and-play.md) · [美式波普漫画](prompts/style/pop-art-comic.md) · [玻璃棱镜折射](prompts/style/prism-refraction.md) · [复古几何插画](prompts/style/retro-geometric.md) · [复古 Risograph 插画](prompts/style/retro-risograph.md) · [梦境光谱](prompts/style/spectrum-dream.md) · [极简旅行海报](prompts/style/travel-poster.md) · [潮流杂志拼贴](prompts/style/urban-collage.md)
+
 ## 使用方式
 
 **在 Claude 中使用**：把 `skills/` 下需要的文件夹复制到你的 skills 目录，对话里说出触发语即可。
 
 **在其他模型中使用**：打开对应的 `SKILL.md`，把全文作为系统提示词或对话开头的说明粘贴进去。
 
+**使用提示词**：打开对应文件，复制顶部信息栏（两条 `---` 之间）以下的正文。
+
 ## 更新
 
-这些 Skill 会随我的实际使用持续打磨。更多作品与提示词见我的个人网站：[史丽梅.com](https://史丽梅.com)
+这些 Skill 和提示词会随我的实际使用持续打磨。更多作品与提示词见我的个人网站：[史丽梅.com](https://史丽梅.com)
 
 ## 许可
 
