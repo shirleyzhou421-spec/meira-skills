@@ -6,16 +6,16 @@
 
 ## Skill 目录
 
-| Skill | 用途 | 触发示例 |
-|---|---|---|
-| [magazine-deck](skills/magazine-deck/SKILL.md) | 杂志质感的横向翻页网页 PPT | "做一份杂志风 PPT" |
-| [web-slides](skills/web-slides/SKILL.md) | 先看三种风格小样再生成网页幻灯片，也能迁移现有 PPT | "做一份路演 PPT" |
-| [prd-writer](skills/prd-writer/SKILL.md) | 把零散需求整理成研发能直接开工的 PRD | "帮我把这些需求写成 PRD" |
-| [de-ai-tone](skills/de-ai-tone/SKILL.md) | 去掉 AI 腔，改得像真人写的，可模仿个人文风 | "这段去一下 AI 味" |
-| [xhs-cards](skills/xhs-cards/SKILL.md) | 把内容拆成一组小红书图文卡片并配好文案 | "做成小红书图片" |
-| [infographic](skills/infographic/SKILL.md) | 把总结、复盘提炼成一眼能看懂的信息图 | "把这份复盘做成信息图" |
-| [web-clipper](skills/web-clipper/SKILL.md) | 网页正文提取成干净的 Markdown | "把这篇文章存下来" |
-| [brainstorm](skills/brainstorm/SKILL.md) | 一问一答把想法聊清楚，发散后收敛成方案 | "帮我头脑风暴一下" |
+| Skill | 用途 | 触发示例 | 安装包 |
+|---|---|---|---|
+| [magazine-deck](skills/magazine-deck/SKILL.md) | 杂志质感的横向翻页网页 PPT | "做一份杂志风 PPT" | [下载](https://github.com/shirleyzhou421-spec/meira-skills/releases/download/packages/magazine-deck.zip) |
+| [web-slides](skills/web-slides/SKILL.md) | 先看三种风格小样再生成网页幻灯片，也能迁移现有 PPT | "做一份路演 PPT" | [下载](https://github.com/shirleyzhou421-spec/meira-skills/releases/download/packages/web-slides.zip) |
+| [prd-writer](skills/prd-writer/SKILL.md) | 把零散需求整理成研发能直接开工的 PRD | "帮我把这些需求写成 PRD" | [下载](https://github.com/shirleyzhou421-spec/meira-skills/releases/download/packages/prd-writer.zip) |
+| [de-ai-tone](skills/de-ai-tone/SKILL.md) | 去掉 AI 腔，改得像真人写的，可模仿个人文风 | "这段去一下 AI 味" | [下载](https://github.com/shirleyzhou421-spec/meira-skills/releases/download/packages/de-ai-tone.zip) |
+| [xhs-cards](skills/xhs-cards/SKILL.md) | 把内容拆成一组小红书图文卡片并配好文案 | "做成小红书图片" | [下载](https://github.com/shirleyzhou421-spec/meira-skills/releases/download/packages/xhs-cards.zip) |
+| [infographic](skills/infographic/SKILL.md) | 把总结、复盘提炼成一眼能看懂的信息图 | "把这份复盘做成信息图" | [下载](https://github.com/shirleyzhou421-spec/meira-skills/releases/download/packages/infographic.zip) |
+| [web-clipper](skills/web-clipper/SKILL.md) | 网页正文提取成干净的 Markdown | "把这篇文章存下来" | [下载](https://github.com/shirleyzhou421-spec/meira-skills/releases/download/packages/web-clipper.zip) |
+| [brainstorm](skills/brainstorm/SKILL.md) | 一问一答把想法聊清楚，发散后收敛成方案 | "帮我头脑风暴一下" | [下载](https://github.com/shirleyzhou421-spec/meira-skills/releases/download/packages/brainstorm.zip) |
 
 ## 提示词目录
 
@@ -35,11 +35,21 @@
 
 [浓色马克笔人物画](prompts/style/bold-marker-portrait.md) · [蜡笔手绘儿童插画](prompts/style/crayon-kids.md) · [巨型字体杂志](prompts/style/editorial-type.md) · [日系游戏立绘](prompts/style/game-key-visual.md) · [钢笔速写照片海报](prompts/style/ink-sketch-poster.md) · [日系复古极简手绘](prompts/style/japanese-retro-line.md) · [包豪斯运动制图](prompts/style/kinetic-blueprint.md) · [稚拙彩铅头像插画](prompts/style/naive-crayon-avatar.md) · [稚拙几何手绘](prompts/style/naive-geometric.md) · [摄影 × 稚趣插画](prompts/style/photo-and-play.md) · [美式波普漫画](prompts/style/pop-art-comic.md) · [玻璃棱镜折射](prompts/style/prism-refraction.md) · [复古几何插画](prompts/style/retro-geometric.md) · [复古 Risograph 插画](prompts/style/retro-risograph.md) · [梦境光谱](prompts/style/spectrum-dream.md) · [极简旅行海报](prompts/style/travel-poster.md) · [潮流杂志拼贴](prompts/style/urban-collage.md)
 
-## 使用方式
+## 安装和使用
 
-**在 Claude 中使用**：把 `skills/` 下需要的文件夹复制到你的 skills 目录，对话里说出触发语即可。
+**在 Claude 中安装**（装一次，以后都能用）
 
-**在其他模型中使用**：打开对应的 `SKILL.md`，把全文作为系统提示词或对话开头的说明粘贴进去。
+1. 在上面的目录里点「下载」，得到 zip，不用解压。
+2. 打开 [Claude 的 Plugins 页](https://claude.ai/plugins)，点 Add，选 Upload plugin，上传这个 zip。如果侧边栏显示的是 Customize，就进 Customize > Skills，点「+」，选 Create skill，再选 Upload a skill。
+3. 新开一个对话，说出触发示例里的话就能用。
+
+上传前，先在 Claude 的 Settings > Capabilities 里打开代码执行（Code execution and file creation）。
+
+**在 Claude Code 中安装**：解压 zip，把文件夹放进 `~/.claude/skills/`。
+
+**在其他模型中使用**：打开对应的 `SKILL.md`，把全文粘贴到对话开头，只在这次对话里有效。
+
+**为什么只有一个 `SKILL.md`**：这 8 个 Skill 教的是做事的方法，用文字就能写清，不需要额外的脚本和附件。其中 xhs-cards 导出图片、web-clipper 读取部分网页时，需要 AI 能使用浏览器；做不到时，它们会按 `SKILL.md` 里写的办法处理。
 
 **使用提示词**：打开对应文件，复制顶部信息栏（两条 `---` 之间）以下的正文。
 
