@@ -2,7 +2,7 @@
 
 史丽梅（Meira）日常工作里最常用的 8 个 AI Skill 和 24 条提示词：做演示、写需求、改文案、出图文、存资料、理思路、转画风。
 
-每个 Skill 是一个文件夹，里面的 `SKILL.md` 写清了它什么时候触发、按什么步骤做、交付前怎么自检，结构统一为：输入 → 流程 → 规则 → 自检 → 交付。可以直接放进 Claude 的 skills 目录使用，也可以把内容当作提示词交给任何大模型。
+每个 Skill 是一个文件夹，里面的 `SKILL.md` 写清了它什么时候触发、按什么步骤做、交付前怎么自检，结构统一为：输入 → 流程 → 规则 → 自检 → 交付。可以装进 Claude、Gemini、Codex 等支持 Skill 的 AI，也可以把内容当作提示词交给任何大模型。
 
 ## Skill 目录
 
@@ -37,17 +37,22 @@
 
 ## 安装和使用
 
-**在 Claude 中安装**（装一次，以后都能用）
+先在上面的目录里点「下载」，得到 zip，再安装到你的 AI。装一次，以后都能用。
 
-1. 在上面的目录里点「下载」，得到 zip，不用解压。
-2. 打开 [Claude 的 Plugins 页](https://claude.ai/plugins)，点 Add，选 Upload plugin，上传这个 zip。如果侧边栏显示的是 Customize，就进 Customize > Skills，点「+」，选 Create skill，再选 Upload a skill。
-3. 新开一个对话，说出触发示例里的话就能用。
+**Claude**
+
+1. 打开 [Claude 的 Plugins 页](https://claude.ai/plugins)，点 Add，选 Upload plugin，上传这个 zip。如果侧边栏显示的是 Customize，就进 Customize > Skills，点「+」，选 Create skill，再选 Upload a skill。
+2. 新开一个对话，说出触发示例里的话就能用。
 
 上传前，先在 Claude 的 Settings > Capabilities 里打开代码执行（Code execution and file creation）。
 
-**在 Claude Code 中安装**：解压 zip，把文件夹放进 `~/.claude/skills/`。
+**Gemini**：解压 zip，打开 [gemini.google.com](https://gemini.google.com)，进 Customize > Skills，点 Create，再点 Upload，上传里面的 `SKILL.md`。
 
-**在其他模型中使用**：打开对应的 `SKILL.md`，把全文粘贴到对话开头，只在这次对话里有效。
+**Codex**：解压 zip，把文件夹放进 `~/.agents/skills/`。
+
+**Claude Code**：解压 zip，把文件夹放进 `~/.claude/skills/`。
+
+**其他 AI**：打开对应的 `SKILL.md`，把全文粘贴到对话开头，只在这次对话里有效。
 
 **为什么只有一个 `SKILL.md`**：这 8 个 Skill 教的是做事的方法，用文字就能写清，不需要额外的脚本和附件。其中 xhs-cards 导出图片、web-clipper 读取部分网页时，需要 AI 能使用浏览器；做不到时，它们会按 `SKILL.md` 里写的办法处理。
 
