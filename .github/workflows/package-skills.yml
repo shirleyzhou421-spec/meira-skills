@@ -1,0 +1,33 @@
+name: 打包 Skill
+
+on:
+  push:
+    branches: [main]
+    paths: ['skills/**', '.github/workflows/package-skills.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 检查格式并打包
+        run: |
+          mkdir dist
+          cd skills
+          for d in */; do
+            n=${d%/}
+            grep -qx "name: $n" "$n/SKILL.md" || { echo "$n：name 和文件夹名不一致"; exit 1; }
+            grep -q '^description: .' "$n/SKILL.md" || { echo "$n：缺少 description"; exit 1; }
+            zip -rqX "../dist/$n.zip" "$n"
+          done
+          ls -l ../dist
+      - name: 更新下载页
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view packages >/dev/null 2>&1 || gh release create packages --title "Skill 安装包" --notes "每个 zip 是一个 Skill，下载后不用解压，直接上传到 Claude。Skill 更新后，这里会自动换成最新版。"
+          gh release upload packages dist/*.zip --clobber
