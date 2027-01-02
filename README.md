@@ -1,6 +1,6 @@
 # Meira Skills
 
-史丽梅（Meira）日常工作里最常用的 8 个 AI Skill 和 24 条提示词：做演示、写需求、改文案、出图文、存资料、理思路、转画风。
+史丽梅（Meira）日常工作里最常用的 9 个 AI Skill 和 24 条提示词：做演示、写需求、改文案、出图文、存资料、理思路、转画风。
 
 每个 Skill 是一个文件夹，里面的 `SKILL.md` 写清了它什么时候触发、按什么步骤做、交付前怎么自检，结构统一为：输入 → 流程 → 规则 → 自检 → 交付。可以装进 Claude、Gemini、Codex 等支持 Skill 的 AI，也可以把内容当作提示词交给任何大模型。
 
@@ -16,6 +16,7 @@
 | [infographic](skills/infographic/SKILL.md) | 把总结、复盘提炼成一眼能看懂的信息图 | "把这份复盘做成信息图" | [下载](https://github.com/shirleyzhou421-spec/meira-skills/releases/download/packages/infographic.zip) |
 | [web-clipper](skills/web-clipper/SKILL.md) | 网页正文提取成干净的 Markdown | "把这篇文章存下来" | [下载](https://github.com/shirleyzhou421-spec/meira-skills/releases/download/packages/web-clipper.zip) |
 | [brainstorm](skills/brainstorm/SKILL.md) | 一问一答把想法聊清楚，发散后收敛成方案 | "帮我头脑风暴一下" | [下载](https://github.com/shirleyzhou421-spec/meira-skills/releases/download/packages/brainstorm.zip) |
+| [rule-checkup](skills/rule-checkup/SKILL.md) | AI 不做、少做或老来问你时，查清限制从哪来，误加的就放下接着做 | "为什么不能帮我？" | [下载](https://github.com/shirleyzhou421-spec/meira-skills/releases/download/packages/rule-checkup.zip) |
 
 ## 提示词目录
 
@@ -54,7 +55,7 @@
 
 **其他 AI**：打开对应的 `SKILL.md`，把全文粘贴到对话开头，只在这次对话里有效。
 
-**为什么只有一个 `SKILL.md`**：这 8 个 Skill 教的是做事的方法，用文字就能写清，不需要额外的脚本和附件。其中 xhs-cards 导出图片、web-clipper 读取部分网页时，需要 AI 能使用浏览器；做不到时，它们会按 `SKILL.md` 里写的办法处理。
+**为什么只有一个 `SKILL.md`**：这 9 个 Skill 教的是做事的方法，用文字就能写清，不需要额外的脚本和附件。其中 xhs-cards 导出图片、web-clipper 读取部分网页时，需要 AI 能使用浏览器；做不到时，它们会按 `SKILL.md` 里写的办法处理。
 
 **使用提示词**：打开对应文件，复制顶部信息栏（两条 `---` 之间）以下的正文。
 
